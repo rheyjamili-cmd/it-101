@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sari-Sari Store Inventory and Sales System</title>
+  <!-- All styling lives in style.css -->
+  <!-- Inter font from Google Fonts (the page still works offline with a fallback font) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-mode">
+
+  <!-- Icon library: simple outline icons (Lucide style). Used with <svg><use href="#i-name"/></svg> -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></symbol>
+    <symbol id="i-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  </svg>
+
+
+  <!-- ============ LOGIN / REGISTRATION SCREEN ============ -->
+  <!-- data-view changes between "login" and "register" so the background shapes move smoothly -->
+  <div class="auth-screen" id="authScreen" data-view="login">
+
+    <!-- Abstract background: large glossy gradient spheres and thin rings (pure CSS, no images) -->
+    <div class="auth-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <span class="orb orb-4"></span>
+      <span class="orb orb-5"></span>
+      <span class="orb orb-6"></span>
+      <span class="ring ring-1"></span>
+      <span class="ring ring-2"></span>
+    </div>
+
+    <!-- Glass card: brand panel on the left, forms on the right -->
+    <div class="auth-card">
+
+      <aside class="auth-aside">
+        <div class="auth-logo">
+          <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span>
+          <div>
+            <strong>Sari-Sari Store</strong>
+            <small>Inventory &amp; Sales System</small>
+          </div>
+        </div>
+
+        <div class="auth-hero">
+          <h2>Run your store with clarity.</h2>
+          <p>Track your stock, record every sale and see your income in one simple place.</p>
+        </div>
+
+        <ul class="auth-points">
+          <li><span class="point-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span> Product and stock monitoring</li>
+          <li><span class="point-icon"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart"/></svg></span> Quick sales with automatic change</li>
+          <li><span class="point-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span> Daily, weekly and monthly reports</li>
+        </ul>
+      </aside>
+
+      <section class="auth-panel">
+        <!-- Shown only on small screens, where the left panel is hidden -->
+        <div class="auth-mobile-brand">
+          <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span>
+          <div><strong>Sari-Sari Store</strong><small>Inventory &amp; Sales System</small></div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+          <h2>Welcome back</h2>
+          <p class="auth-sub">Sign in to manage your store.</p>
+
+          <label class="label" for="loginUsername">Username</label>
+          <div class="field">
+            <svg class="icon lead" aria-hidden="true"><use href="#i-user"/></svg>
+            <input type="text" id="loginUsername" class="input full" autocomplete="username" placeholder="Enter your username">
+          </div>
+
+          <label class="label" for="loginPassword">Password</label>
+          <div class="field">
+            <svg class="icon lead" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input type="password" id="loginPassword" class="input full" autocomplete="current-password" placeholder="Enter your password">
+            <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+
+          <label class="check"><input type="checkbox" id="rememberMe"> Remember me</label>
+
+          <p class="success-text" id="loginNotice"></p>
+          <p class="error-text" id="loginError"></p>
+          <button type="submit" class="btn btn-primary full"><svg class="icon" aria-hidden="true"><use href="#i-log-in"/></svg> Login</button>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showAuthForm('register'); return false;">Register</a></p>
+        </form>
+
+        <!-- REGISTRATION FORM -->
+        <form id="registerForm" onsubmit="handleRegister(event)" novalidate hidden>
+          <h2>Create account</h2>
+          <p class="auth-sub">Register a new account for this store.</p>
+
+          <label class="label" for="registerFullName">Full Name</label>
+          <div class="field">
+            <svg class="icon lead" aria-hidden="true"><use href="#i-user"/></svg>
+            <input type="text" id="registerFullName" class="input full" autocomplete="name" maxlength="40" placeholder="Enter your full name">
+          </div>
+
+          <label class="label" for="registerUsername">Username</label>
+          <div class="field">
+            <svg class="icon lead" aria-hidden="true"><use href="#i-user"/></svg>
+            <input type="text" id="registerUsername" class="input full" autocomplete="username" maxlength="20" placeholder="3-20 letters, numbers or _">
+          </div>
+
+          <label class="label" for="registerPassword">Password</label>
+          <div class="field">
+            <svg class="icon lead" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input type="password" id="registerPassword" class="input full" autocomplete="new-password" placeholder="At least 6 characters">
+            <button type="button" class="toggle-pass" onclick="togglePassword('registerPassword', this)" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+
+          <label class="label" for="registerConfirm">Confirm Password</label>
+          <div class="field">
+            <svg class="icon lead" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input type="password" id="registerConfirm" class="input full" autocomplete="new-password" placeholder="Type the password again">
+            <button type="button" class="toggle-pass" onclick="togglePassword('registerConfirm', this)" aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+
+          <p class="error-text" id="registerError"></p>
+          <button type="submit" class="btn btn-primary full"><svg class="icon" aria-hidden="true"><use href="#i-user-plus"/></svg> Create Account</button>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showAuthForm('login'); return false;">Back to login</a></p>
+        </form>
+
+        <p class="auth-note"><b>Classroom prototype:</b> accounts are saved in this browser's localStorage and are <b>not secure</b>. Do not use real passwords. Demo account: <b>admin</b> / <b>admin123</b></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Dark overlay shown behind the sidebar on mobile -->
+  <div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- ============ SIDEBAR NAVIGATION ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span>
+      <div>
+        <h1 id="storeNameSidebar">Sari-Sari Store</h1>
+        <small>Inventory &amp; Sales System</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-section="dashboard" onclick="showSection('dashboard')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span> Dashboard</button>
+      <button class="nav-btn" data-section="products" onclick="showSection('products')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span> Products</button>
+      <button class="nav-btn" data-section="inventory" onclick="showSection('inventory')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-warehouse"/></svg></span> Inventory</button>
+      <button class="nav-btn" data-section="sale" onclick="showSection('sale')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart"/></svg></span> New Sale</button>
+      <button class="nav-btn" data-section="history" onclick="showSection('history')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span> Sales History</button>
+      <button class="nav-btn" data-section="reports" onclick="showSection('reports')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</button>
+      <button class="nav-btn" data-section="settings" onclick="showSection('settings')"><span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span> Settings</button>
+    </nav>
+
+    <div class="sidebar-footer">IT101 Final Project<br>AY 2026–2027</div>
+  </aside>
+
+  <!-- ============ MAIN AREA ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <span class="today-label" id="todayLabel"></span>
+      <span class="user-chip"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="currentUserName"></span></span>
+      <button class="btn btn-light btn-sm" onclick="askLogout()"><svg class="icon" aria-hidden="true"><use href="#i-log-out"/></svg> Logout</button>
+    </header>
+
+    <main class="content">
+
+      <!-- ===== A. DASHBOARD ===== -->
+      <section class="page active" id="section-dashboard">
+        <!-- Welcome banner: abstract gradient with soft spheres (decorative only) -->
+        <div class="hero">
+          <span class="hero-orb hero-orb-1"></span>
+          <span class="hero-orb hero-orb-2"></span>
+          <div class="hero-text">
+            <p class="hero-kicker" id="heroGreeting">Welcome back</p>
+            <h3 id="heroName">Store Owner</h3>
+            <p>Here is a quick look at how your store is doing.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-white" onclick="showSection('sale')"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart"/></svg> New Sale</button>
+            <button class="btn btn-ghost" onclick="showSection('reports')"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> View Reports</button>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card"><div class="card-icon blue"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></div><div><p>Total Products</p><h3 id="statProducts">0</h3></div></div>
+          <div class="card"><div class="card-icon navy"><svg class="icon" aria-hidden="true"><use href="#i-warehouse"/></svg></div><div><p>Total Inventory Stock</p><h3 id="statStock">0</h3></div></div>
+          <div class="card"><div class="card-icon green"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></div><div><p>Today's Sales</p><h3 id="statToday">₱0.00</h3></div></div>
+          <div class="card"><div class="card-icon blue"><svg class="icon" aria-hidden="true"><use href="#i-banknote"/></svg></div><div><p>Total Revenue</p><h3 id="statRevenue">₱0.00</h3></div></div>
+          <div class="card"><div class="card-icon red"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div><div><p>Low Stock Products</p><h3 id="statLow">0</h3></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Recent Transactions</h3>
+              <button class="btn btn-light btn-sm" onclick="showSection('history')">View all</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Date &amp; Time</th><th>Items</th><th class="num">Total</th></tr></thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Low Stock Alerts</h3>
+              <button class="btn btn-light btn-sm" onclick="showSection('inventory')">Open inventory</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th class="num">Stock</th><th>Status</th></tr></thead>
+                <tbody id="dashLowBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== B. PRODUCTS ===== -->
+      <section class="page" id="section-products">
+        <div class="toolbar">
+          <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="text" id="productSearch" class="input search" placeholder="Search by name, category or ID..." oninput="renderProducts()"></div>
+          <button class="btn btn-primary" onclick="openAddProduct()"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add Product</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Product</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th class="actions-col">Actions</th></tr></thead>
+              <tbody id="productsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== C. INVENTORY ===== -->
+      <section class="page" id="section-inventory">
+        <div class="cards three">
+          <div class="card"><div class="card-icon green"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></div><div><p>In Stock</p><h3 id="invInStock">0</h3></div></div>
+          <div class="card"><div class="card-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div><div><p>Low Stock</p><h3 id="invLow">0</h3></div></div>
+          <div class="card"><div class="card-icon red"><svg class="icon" aria-hidden="true"><use href="#i-x-circle"/></svg></div><div><p>Out of Stock</p><h3 id="invOut">0</h3></div></div>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="text" id="invSearch" class="input search" placeholder="Search inventory..." oninput="renderInventory()"></div>
+          <select id="invFilter" class="input" onchange="renderInventory()">
+            <option value="all">All statuses</option>
+            <option value="in">In Stock</option>
+            <option value="low">Low Stock</option>
+            <option value="out">Out of Stock</option>
+          </select>
+        </div>
+        <p class="hint" id="invThresholdNote"></p>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Product</th><th>Category</th><th class="num">Current Stock</th><th class="num">Stock Value</th><th>Status</th><th class="actions-col">Action</th></tr></thead>
+              <tbody id="invBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== D. NEW SALE ===== -->
+      <section class="page" id="section-sale">
+        <div class="grid-2 sale-grid">
+          <div class="panel deco">
+            <div class="panel-head"><h3>1. Add Items</h3></div>
+            <div class="panel-body">
+              <label class="label" for="saleProduct">Product</label>
+              <select id="saleProduct" class="input full" onchange="updateSaleProductInfo()"></select>
+              <p class="hint" id="saleProductInfo"></p>
+
+              <label class="label" for="saleQty">Quantity</label>
+              <input type="number" id="saleQty" class="input full" min="1" step="1" value="1">
+
+              <button class="btn btn-primary full" onclick="addToCart()"><svg class="icon" aria-hidden="true"><use href="#i-shopping-cart"/></svg> Add to Cart</button>
+              <p class="error-text" id="saleError"></p>
+            </div>
+          </div>
+
+          <div class="panel deco">
+            <div class="panel-head"><h3>2. Cart &amp; Payment</h3>
+              <button class="btn btn-light btn-sm" onclick="clearCart()">Clear cart</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Item</th><th class="num">Price</th><th class="center">Qty</th><th class="num">Subtotal</th><th></th></tr></thead>
+                <tbody id="cartBody"></tbody>
+              </table>
+            </div>
+            <div class="panel-body">
+              <div class="summary-row total"><span>Total</span><strong id="cartTotal">₱0.00</strong></div>
+              <label class="label" for="amountPaid">Amount Paid by Customer (₱)</label>
+              <input type="number" id="amountPaid" class="input full" min="0" step="0.01" placeholder="0.00" oninput="updateChange()">
+              <div class="summary-row"><span>Change</span><strong id="changeAmount">₱0.00</strong></div>
+              <button class="btn btn-success full" onclick="completeSale()"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Complete Transaction</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== E. SALES HISTORY ===== -->
+      <section class="page" id="section-history">
+        <div class="toolbar">
+          <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="text" id="historySearch" class="input search" placeholder="Search by transaction ID, product or date..." oninput="renderHistory()"></div>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Transaction ID</th><th>Date &amp; Time</th><th>Products Purchased</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Change</th><th class="actions-col">Details</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== F. REPORTS ===== -->
+      <section class="page" id="section-reports">
+        <div class="cards four">
+          <div class="card"><div class="card-icon green"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div><div><p>Today's Sales</p><h3 id="repToday">₱0.00</h3></div></div>
+          <div class="card"><div class="card-icon blue"><svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg></div><div><p>Weekly Sales (last 7 days)</p><h3 id="repWeek">₱0.00</h3></div></div>
+          <div class="card"><div class="card-icon navy"><svg class="icon" aria-hidden="true"><use href="#i-calendar-check"/></svg></div><div><p>Monthly Sales (this month)</p><h3 id="repMonth">₱0.00</h3></div></div>
+          <div class="card"><div class="card-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></div><div><p>Total Transactions</p><h3 id="repCount">0</h3></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Sales: Last 7 Days</h3></div>
+            <div class="panel-body"><div class="bar-chart" id="weekChart"></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Best-Selling Products</h3></div>
+            <div class="panel-body" id="bestSellers"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== G. SETTINGS (includes low-stock threshold) ===== -->
+      <section class="page" id="section-settings">
+        <div class="grid-2">
+          <div class="panel deco">
+            <div class="panel-head"><h3>Store Settings</h3></div>
+            <div class="panel-body">
+              <label class="label" for="settingStoreName">Store Name</label>
+              <input type="text" id="settingStoreName" class="input full" maxlength="40">
+              <label class="label" for="settingThreshold">Low-Stock Threshold (units)</label>
+              <input type="number" id="settingThreshold" class="input full" min="0" step="1">
+              <p class="hint">Products with stock at or below this number are marked <b>Low Stock</b>. Default is 5.</p>
+              <button class="btn btn-primary" onclick="saveSettingsForm()">Save Settings</button>
+              <p class="error-text" id="settingsError"></p>
+            </div>
+          </div>
+          <div class="panel deco">
+            <div class="panel-head"><h3>Data Management</h3></div>
+            <div class="panel-body">
+              <p class="hint">All data is saved in this browser using localStorage.</p>
+              <button class="btn btn-light full" onclick="askResetSampleData()"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Restore Sample Data</button>
+              <button class="btn btn-danger full" onclick="askClearAllData()"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Clear All Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ MODALS ============ -->
+
+  <!-- Add / Edit product -->
+  <div class="modal" id="productModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="productModalTitle">Add Product</h3><button class="close-btn" onclick="closeModal('productModal')" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <form id="productForm" onsubmit="saveProduct(event)" novalidate>
+        <input type="hidden" id="productId">
+        <label class="label" for="productName">Product Name</label>
+        <input type="text" id="productName" class="input full" maxlength="50">
+        <label class="label" for="productCategory">Category</label>
+        <select id="productCategory" class="input full"></select>
+        <div class="row-2">
+          <div><label class="label" for="productPrice">Price (₱)</label>
+            <input type="number" id="productPrice" class="input full" min="0" step="0.01"></div>
+          <div><label class="label" for="productStock">Stock Quantity</label>
+            <input type="number" id="productStock" class="input full" min="0" step="1"></div>
+        </div>
+        <p class="error-text" id="productError"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" onclick="closeModal('productModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View product details -->
+  <div class="modal" id="viewProductModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3>Product Details</h3><button class="close-btn" onclick="closeModal('viewProductModal')" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div id="viewProductBody"></div>
+      <div class="modal-actions"><button class="btn btn-light" onclick="closeModal('viewProductModal')">Close</button></div>
+    </div>
+  </div>
+
+  <!-- Stock-in -->
+  <div class="modal" id="stockModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3>Stock In</h3><button class="close-btn" onclick="closeModal('stockModal')" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <form onsubmit="saveStockIn(event)" novalidate>
+        <input type="hidden" id="stockProductId">
+        <p class="hint" id="stockProductInfo"></p>
+        <label class="label" for="stockQty">Quantity Received</label>
+        <input type="number" id="stockQty" class="input full" min="1" step="1">
+        <p class="error-text" id="stockError"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-light" onclick="closeModal('stockModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation dialog (used for delete / reset / clear) -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-box small">
+      <div class="modal-head"><h3 id="confirmTitle">Are you sure?</h3></div>
+      <p id="confirmMessage" class="confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="closeModal('confirmModal')">Cancel</button>
+        <button class="btn btn-danger" onclick="runConfirmedAction()">Yes, continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt / transaction details -->
+  <div class="modal" id="receiptModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="receiptTitle">Transaction</h3><button class="close-btn" onclick="closeModal('receiptModal')" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div id="receiptBody"></div>
+      <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal('receiptModal')">Done</button></div>
+    </div>
+  </div>
+
+  <!-- Small popup messages (success / error) -->
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
